@@ -256,6 +256,51 @@ function row(label, ...inputs) {
   else r.appendChild(inputs[0]);
   return r;
 }
+// called when a product is picked from the stock file (typed, scanned by handheld or by camera)
+function fillName(item) {
+  setField('name', item.n);
+  const inp = document.querySelector('input[data-field=name]'); if (inp) inp.value = item.n;
+  renderPreview(); showToast('ใส่ชื่อสินค้าแล้ว');
+}
+// Day / month / Buddhist-year pickers. The browser's <input type="date"> shows a different order on every
+// device (y/m/d, m/d/y ...), so we use plain selects that look the same everywhere.
+const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+function dateField(key, label, value) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+  const cur = m ? { y: +m[1], m: +m[2], d: +m[3] } : { y: 0, m: 0, d: 0 };
+  const wrap = document.createElement('div'); wrap.className = 'date-field'; wrap.dataset.field = key;
+  const top = document.createElement('div'); top.className = 'date-top';
+  const cap = document.createElement('span'); cap.textContent = label; top.appendChild(cap);
+  const today = document.createElement('button'); today.type = 'button'; today.className = 'date-mini'; today.textContent = 'วันนี้';
+  const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'date-mini'; clear.textContent = 'ล้าง';
+  top.append(today, clear); wrap.appendChild(top);
+  const mkSel = (ph, opts, sel) => {
+    const s = document.createElement('select');
+    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = ph; s.appendChild(o0);
+    opts.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; s.appendChild(o); });
+    s.value = sel ? String(sel) : ''; return s;
+  };
+  const thisYear = new Date().getFullYear();
+  const years = []; for (let y = thisYear - 1; y <= thisYear + 4; y++) years.push([y, y + 543]);
+  if (cur.y && !years.some(([v]) => v === cur.y)) years.push([cur.y, cur.y + 543]);
+  const sd = mkSel('วัน', Array.from({ length: 31 }, (_, i) => [i + 1, i + 1]), cur.d);
+  const sm = mkSel('เดือน', TH_MONTHS.map((t, i) => [i + 1, t]), cur.m);
+  const sy = mkSel('ปี พ.ศ.', years, cur.y);
+  const grid = document.createElement('div'); grid.className = 'date-grid'; grid.append(sd, sm, sy); wrap.appendChild(grid);
+  const commit = () => {
+    let d = +sd.value, mo = +sm.value, y = +sy.value, v = '';
+    if (d && mo && y) {
+      const dim = new Date(y, mo, 0).getDate(); if (d > dim) { d = dim; sd.value = d; }   // e.g. 31 Feb -> 28/29 Feb
+      v = `${y}-${pad(mo)}-${pad(d)}`;
+    }
+    setField(key, v); renderPreview();
+  };
+  [sd, sm, sy].forEach((x) => { x.onchange = commit; });
+  today.onclick = () => { const n = new Date(); sd.value = n.getDate(); sm.value = n.getMonth() + 1; if (![...sy.options].some((o) => +o.value === n.getFullYear())) { const o = document.createElement('option'); o.value = n.getFullYear(); o.textContent = n.getFullYear() + 543; sy.appendChild(o); } sy.value = n.getFullYear(); commit(); };
+  clear.onclick = () => { sd.value = sm.value = sy.value = ''; commit(); };
+  return wrap;
+}
 function buildForm() {
   const t = currentTemplate(); const d = curData();
   const form = document.getElementById('signForm'); form.innerHTML = '';
@@ -282,11 +327,17 @@ function buildForm() {
     }
     form.appendChild(box);
   }
+  if (hasRole(t, 'name') && typeof StockUI !== 'undefined') form.appendChild(StockUI.card(fillName, showToast));
   if (hasRole(t, 'name')) form.appendChild(row('ชื่อสินค้า', bareInput('name', '', d.name)));
   if (hasRole(t, 'desc')) form.appendChild(row('รายละเอียดสินค้า', bareInput('d1', 'เช่น ผลิตภัณฑ์น้ำยาล้างจาน', d.d1), bareInput('d2', 'เช่น 3200 มล.', d.d2)));
   if (hasRole(t, 'price')) form.appendChild(row('ราคาใหม่ (บาท) — ใส่ , ให้อัตโนมัติ', bareInput('price', '', fmtPrice(d.price), 'text', fmtPrice)));
   if (hasRole(t, 'normal')) form.appendChild(row('ราคาปกติ (บาท)', bareInput('oldPrice', '', d.oldPrice)));
-  if (hasRole(t, 'date')) form.appendChild(row('ช่วงวันที่โปรโมชั่น', bareInput('dateStart', '', d.dateStart, 'date'), bareInput('dateEnd', '', d.dateEnd, 'date')));
+  if (hasRole(t, 'date')) {
+    const r = document.createElement('div'); r.className = 'field-row';
+    const l = document.createElement('label'); l.textContent = 'ช่วงวันที่โปรโมชั่น (พ.ศ.)'; r.appendChild(l);
+    r.appendChild(dateField('dateStart', 'ตั้งแต่', d.dateStart)); r.appendChild(dateField('dateEnd', 'ถึง', d.dateEnd));
+    form.appendChild(r);
+  }
   if (hasRole(t, 'only')) form.appendChild(row('ข้อความ "เพียง"', bareInput('only', '', d.only)));
   if (hasRole(t, 'foot')) form.appendChild(row('หมายเหตุท้ายป้าย', bareInput('foot', '', d.foot)));
   if (!form.querySelector('.field-row')) {
