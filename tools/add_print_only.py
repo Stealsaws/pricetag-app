@@ -4,7 +4,7 @@ usage: add_print_only.py <pdf> <id> <category> <categoryLabel> <sizeCode> <sizeL
 import json, subprocess, sys, os
 pdf, tid, cat, catlabel, sizecode, sizelabel = sys.argv[1:7]
 out = f'assets/bg/{tid}'
-subprocess.check_call(['pdftoppm','-jpeg','-jpegopt','quality=90','-r','220','-singlefile',pdf,out])
+subprocess.check_call(['pdftoppm','-jpeg','-jpegopt','quality=90','-r',os.environ.get('DPI','220'),'-singlefile',pdf,out])
 info = subprocess.check_output(['pdfinfo',pdf]).decode()
 w,h = [float(x) for x in info.split('Page size:')[1].split('pts')[0].replace('x',' ').split()]
 d = json.load(open('data/templates.json'))

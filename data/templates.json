@@ -6954,9 +6954,9 @@
  "I-01": {
   "id": "I-01",
   "category": "I",
-  "categoryLabel": "ใบตรวจถังดับเพลิง",
+  "categoryLabel": "แบบฟอร์ม / เอกสาร",
   "sizeCode": "I1",
-  "sizeLabel": "A5 ตั้ง 1 ใบ",
+  "sizeLabel": "ใบตรวจถังดับเพลิง (A5 1 ใบ)",
   "page": [
    419.528,
    595.276
@@ -6976,9 +6976,9 @@
  "I-02": {
   "id": "I-02",
   "category": "I",
-  "categoryLabel": "ใบตรวจถังดับเพลิง",
+  "categoryLabel": "แบบฟอร์ม / เอกสาร",
   "sizeCode": "I2",
-  "sizeLabel": "A4 รวม 4 ใบ (A6)",
+  "sizeLabel": "ใบตรวจถังดับเพลิง (A4 รวม 4 ใบ)",
   "page": [
    595.276,
    841.89
@@ -6990,6 +6990,94 @@
     "y": 0,
     "w": 595.276,
     "h": 841.89
+   }
+  ],
+  "shapes": [],
+  "boxes": []
+ },
+ "I-03": {
+  "id": "I-03",
+  "category": "I",
+  "categoryLabel": "แบบฟอร์ม / เอกสาร",
+  "sizeCode": "I3",
+  "sizeLabel": "ป้ายสถานะสินค้า (A4)",
+  "page": [
+   595.2,
+   841.68
+  ],
+  "images": [
+   {
+    "file": "assets/bg/I-03.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 595.2,
+    "h": 841.68
+   }
+  ],
+  "shapes": [],
+  "boxes": []
+ },
+ "I-04": {
+  "id": "I-04",
+  "category": "I",
+  "categoryLabel": "แบบฟอร์ม / เอกสาร",
+  "sizeCode": "I4",
+  "sizeLabel": "เอกสารยกเลิกการขาย (A4)",
+  "page": [
+   595.2,
+   841.68
+  ],
+  "images": [
+   {
+    "file": "assets/bg/I-04.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 595.2,
+    "h": 841.68
+   }
+  ],
+  "shapes": [],
+  "boxes": []
+ },
+ "I-05": {
+  "id": "I-05",
+  "category": "I",
+  "categoryLabel": "แบบฟอร์ม / เอกสาร",
+  "sizeCode": "I5",
+  "sizeLabel": "เอกสารรับคืนสินค้า (A4)",
+  "page": [
+   595.2,
+   841.68
+  ],
+  "images": [
+   {
+    "file": "assets/bg/I-05.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 595.2,
+    "h": 841.68
+   }
+  ],
+  "shapes": [],
+  "boxes": []
+ },
+ "I-06": {
+  "id": "I-06",
+  "category": "I",
+  "categoryLabel": "แบบฟอร์ม / เอกสาร",
+  "sizeCode": "I6",
+  "sizeLabel": "ใบนับเงินประจำวัน (A4 นอน)",
+  "page": [
+   841.92,
+   595.32
+  ],
+  "images": [
+   {
+    "file": "assets/bg/I-06.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 841.92,
+    "h": 595.32
    }
   ],
   "shapes": [],
