@@ -7082,5 +7082,27 @@
   ],
   "shapes": [],
   "boxes": []
+ },
+ "I-07": {
+  "id": "I-07",
+  "category": "I",
+  "categoryLabel": "แบบฟอร์ม / เอกสาร",
+  "sizeCode": "I7",
+  "sizeLabel": "ใบนับเงินย่อย (A4 นอน)",
+  "page": [
+   841.92,
+   595.32
+  ],
+  "images": [
+   {
+    "file": "assets/bg/I-07.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 841.92,
+    "h": 595.32
+   }
+  ],
+  "shapes": [],
+  "boxes": []
  }
 }
