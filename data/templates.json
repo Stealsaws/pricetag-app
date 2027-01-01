@@ -6950,5 +6950,27 @@
   ],
   "shapes": [],
   "boxes": []
+ },
+ "I-01": {
+  "id": "I-01",
+  "category": "I",
+  "categoryLabel": "ใบตรวจถังดับเพลิง",
+  "sizeCode": "I1",
+  "sizeLabel": "A5 นอน 2 ใบ/แผ่น",
+  "page": [
+   595.304,
+   419.556
+  ],
+  "images": [
+   {
+    "file": "assets/bg/I-01.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 595.304,
+    "h": 419.556
+   }
+  ],
+  "shapes": [],
+  "boxes": []
  }
 }

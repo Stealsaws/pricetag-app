@@ -14,6 +14,7 @@ const FONT = '"FC Vision Rounded"';
 const CATEGORY_SUB_LABELS = {
   A: 'SALE', B: 'FLASH DEAL', C: 'BEST SELLER', D: 'NEW',
   E: 'BUY 1 GET 1', F: 'BULK PACK', G: 'PAIR DEAL', H: 'ONE PRICE',
+  I: 'INSPECTION',
 };
 
 let TEMPLATES = {};
