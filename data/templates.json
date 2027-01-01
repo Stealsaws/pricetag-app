@@ -6972,5 +6972,27 @@
   ],
   "shapes": [],
   "boxes": []
+ },
+ "I-02": {
+  "id": "I-02",
+  "category": "I",
+  "categoryLabel": "ใบตรวจถังดับเพลิง",
+  "sizeCode": "I2",
+  "sizeLabel": "A4 รวม 4 ใบ (A6)",
+  "page": [
+   595.276,
+   841.89
+  ],
+  "images": [
+   {
+    "file": "assets/bg/I-02.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 595.276,
+    "h": 841.89
+   }
+  ],
+  "shapes": [],
+  "boxes": []
  }
 }
